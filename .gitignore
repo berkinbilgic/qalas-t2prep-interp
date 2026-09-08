@@ -1,0 +1,9 @@
+# Unused duplicates of the RF pulse tables that live in 3rd_party/.
+# Kept on local disk from an earlier staging step; the vendored copies
+# under 3rd_party/ are the ones the scripts actually read.
+/T2prep.txt
+/versedHS_NormMagPhase_mu5_beta400_4834us.txt
+
+# MATLAB editor autosave files
+*.asv
+*.m~
