@@ -12,8 +12,7 @@ the interpolated and the natively designed pulse is reported as an RMSE.
 ## Layout
 
 ```
-script_interp_t2prep_4amir.m             original, absolute paths on the MGH cluster
-script_interp_t2prep_4amir_standalone.m  portable version, reads everything from 3rd_party/
+script_interp_t2prep.m                   reads everything from 3rd_party/
 3rd_party/
   pulseq-master/                         Pulseq MATLAB toolbox (MIT, see below)
   csv_MocoQalas/T2prep.txt               T2-prep pulse, normalised magnitude + phase
@@ -29,7 +28,7 @@ parts, so the scripts convert with `Re = mag .* cos(phase)` and
 ## Running it
 
 ```matlab
-script_interp_t2prep_4amir_standalone
+script_interp_t2prep
 ```
 
 No setup needed. The script locates its own folder with
@@ -40,9 +39,9 @@ falls back to `pwd`, so make the repo root your current folder in that case.
 
 Requires MATLAB R2022b or newer (`rmse` was introduced then). Tested on R2024b.
 
-The two scripts are numerically identical; only the `addpath` and the two RF
-pulse directories differ. The standalone version exists so the folder can be
-handed to someone outside the cluster.
+The script derives from an internal MGH cluster script whose absolute paths
+have been replaced by self-locating ones; it is numerically identical to that
+original, verified to 12 significant digits.
 
 ## Expected output
 

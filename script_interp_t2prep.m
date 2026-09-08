@@ -2,14 +2,14 @@
 %% Prepare QALAS sequence blocks
 %--------------------------------------------------------------------------
 
-% Standalone version of script_interp_t2prep_4amir.m.
-% Only the addpath and the RF-pulse directories differ from the original:
-% every dependency is vendored under ./3rd_party, so the folder is portable.
+% Every dependency is vendored under ./3rd_party, so this folder is portable
+% and runs from any checkout location without editing paths:
 %   3rd_party/pulseq-master                 <- qalas_7T/pulseq-master
 %   3rd_party/csv_MocoQalas/T2prep.txt      <- qalas_7T/4Turkey/csv_MocoQalas
 %   3rd_party/ext_files_VSASL/*.txt         <- qalas_7T/ext_files_VSASL
-% The subfolder names are kept identical to the source tree so the relative
-% file paths used below are unchanged from the original script.
+% The vendored subfolder names match the MGH cluster source tree they came
+% from, so the relative file paths used below are unchanged from the internal
+% script this was derived from.
 
 script_dir = fileparts(mfilename('fullpath'));
 
