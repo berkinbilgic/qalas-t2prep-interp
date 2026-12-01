@@ -20,6 +20,7 @@ script_compare_t2prep_1us_dwell_4p6ms_pulse.m
   csv_MocoQalas/T2prep.txt               T2-prep pulse, normalised magnitude + phase
   ext_files_VSASL/
     versedHS_NormMagPhase_mu5_beta400_4834us.txt   versed HS pulse, mu = 5, beta = 400
+  LIBRARY/rmse.m                         normalised RMSE in percent
 output/
   versedHS_NormMagPhase_mu5_beta400_4600us.txt     generated 4.6 ms pulse
 ```
@@ -41,7 +42,10 @@ path itself, so it runs from any working directory and from any checkout
 location. If you run it cell by cell, `mfilename` returns empty and the script
 falls back to `pwd`, so make the repo root your current folder in that case.
 
-Requires MATLAB R2022b or newer (`rmse` was introduced then). Tested on R2024b.
+`rmse` in both scripts is the vendored `3rd_party/LIBRARY/rmse.m`, a
+normalised RMSE in percent, `100 * norm(x - y) / norm(y)`. The scripts put it
+ahead of MATLAB's built-in `rmse` (an absolute RMS error in the data's units)
+on the path, so the built-in is not used. Tested on R2024b and R2026a.
 
 The script derives from an internal MGH cluster script whose absolute paths
 have been replaced by self-locating ones; it is numerically identical to that
@@ -57,7 +61,7 @@ Flip angle is set to 380.4 degrees for both pulses.
 | long pulse duration | 4.8340 ms (4834 samples) |
 | peak amplitude ratio (`scale_factor1`) | 1.538514 |
 | duration ratio (`scale_factor2`) | 1.538511 |
-| RMSE, interpolated vs native | 2.4031 % |
+| RMSE, interpolated vs native | 0.3890 % |
 
 The two scale factors agreeing to six digits is the expected consistency
 check: stretching an adiabatic pulse in time scales its peak amplitude by the
@@ -86,7 +90,7 @@ through `mr.makeArbitraryRf` as a check.
 | generated pulse duration | 4.6000 ms (4600 samples) |
 | duration ratio (`scale_factor_new`) | 1.464036 |
 | peak amplitude, read back, 380.4 degrees | 726.91 Hz |
-| RMSE, written vs read back | 0.0750 Hz |
+| RMSE, written vs read back | 0.0116 % |
 
 Rerunning regenerates the committed file byte-for-byte. Figures 4-6 show the
 4.6 ms pulse, the read-back pulse, and their difference.

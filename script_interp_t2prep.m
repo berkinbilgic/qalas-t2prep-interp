@@ -7,6 +7,7 @@
 %   3rd_party/pulseq-master                 <- qalas_7T/pulseq-master
 %   3rd_party/csv_MocoQalas/T2prep.txt      <- qalas_7T/4Turkey/csv_MocoQalas
 %   3rd_party/ext_files_VSASL/*.txt         <- qalas_7T/ext_files_VSASL
+%   3rd_party/LIBRARY/rmse.m                <- Matlab_Code_New/LIBRARY
 % The vendored subfolder names match the MGH cluster source tree they came
 % from, so the relative file paths used below are unchanged from the internal
 % script this was derived from.
@@ -20,6 +21,7 @@ end
 dir_3rd_party = fullfile(script_dir, '3rd_party');
 
 addpath(genpath(fullfile(dir_3rd_party, 'pulseq-master')));
+addpath(fullfile(dir_3rd_party, 'LIBRARY'));   % rmse.m, shadows built-in
 
 gMax = 28;
 sMax = 150;
