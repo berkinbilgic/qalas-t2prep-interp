@@ -13,11 +13,15 @@ the interpolated and the natively designed pulse is reported as an RMSE.
 
 ```
 script_interp_t2prep.m                   reads everything from 3rd_party/
+script_compare_t2prep_1us_dwell_4p6ms_pulse.m
+                                         same inputs; writes output/
 3rd_party/
   pulseq-master/                         Pulseq MATLAB toolbox (MIT, see below)
   csv_MocoQalas/T2prep.txt               T2-prep pulse, normalised magnitude + phase
   ext_files_VSASL/
     versedHS_NormMagPhase_mu5_beta400_4834us.txt   versed HS pulse, mu = 5, beta = 400
+output/
+  versedHS_NormMagPhase_mu5_beta400_4600us.txt     generated 4.6 ms pulse
 ```
 
 Both `.txt` pulse tables are two columns, normalised magnitude and phase in
@@ -62,6 +66,30 @@ inverse of the same factor, at fixed flip angle.
 Six figures are produced: magnitude and phase of each pulse in Hz and radians
 (figures 1, 2), the same in normalised input units (11, 12), and the
 interpolated result (3).
+
+## Generating a 4.6 ms pulse
+
+```matlab
+script_compare_t2prep_1us_dwell_4p6ms_pulse
+```
+
+Repeats the comparison above, then stretches the 3.142 ms T2-prep pulse to
+4.6 ms on the same 1 us raster: spline interpolation onto 4600 samples,
+amplitude divided by the duration ratio 4.6 / 3.142. The result is normalised
+to unit peak, rounded to six decimals, and written in the same two-column
+magnitude / phase format to
+`output/versedHS_NormMagPhase_mu5_beta400_4600us.txt`. It is then read back
+through `mr.makeArbitraryRf` as a check.
+
+| quantity | value |
+| --- | --- |
+| generated pulse duration | 4.6000 ms (4600 samples) |
+| duration ratio (`scale_factor_new`) | 1.464036 |
+| peak amplitude, read back, 380.4 degrees | 726.91 Hz |
+| RMSE, written vs read back | 0.0750 Hz |
+
+Rerunning regenerates the committed file byte-for-byte. Figures 4-6 show the
+4.6 ms pulse, the read-back pulse, and their difference.
 
 ## Third-party code
 
